@@ -246,11 +246,12 @@ export default class AgentWork extends View {
     });
   }
 
-  // An agent's picture: its bot's, a still frame when idle, else its program's icon.
+  // An agent's picture: its bot's, the dancing idle GIF (named by the idle set so they dance in step), else its program's icon.
   pic(t, a, size) {
     const bot = bots().find((b) => b.name === a.tab_name);
     if (bot) return face(bot, Math.min(size, 24));
-    return a.status === "idle" ? image("my-icons/idle-still.png").size(size).flex_none() : icon(a.program, size, t.foreground);
+    const idleSet = agents().filter((x) => x.status === "idle").map((x) => x.address).sort().join(",");
+    return a.status === "idle" ? image("my-icons/idle.gif").id(`idle-${idleSet}-${a.address}`).size(size).flex_none() : icon(a.program, size, t.foreground);
   }
 
   // Every agent but the focused one, one line each: status and context; a click focuses it.

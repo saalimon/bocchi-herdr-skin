@@ -300,10 +300,12 @@ export default class Agents extends View {
       if (detail.get(a.address) == null && seen[`${a.space_name}\u0000`] > 1) detail.set(a.address, label(a));
     }
 
+    // Idle icons are named after the set of idle agents, so when it changes they all restart together and
+    // dance in step (a new or moved row would otherwise restart alone). Same rule in agent-work's cards.
+    const idleSet = agents().filter((x) => x.status === "idle").map((x) => x.address).sort().join(",");
     const row = (a, i, subs = []) => {
-      // An idle agent shows a still picture (my-icons/idle-still.png in herdr's folder): only agents that
-      // are doing something move, so motion at the edge of your eye means "look here".
-      const pic = a.status === "idle" ? image("my-icons/idle-still.png").size(34).flex_none() : icon(a.program, 34, t.foreground);
+      // An idle agent shows the idle picture (my-icons/idle.gif in herdr's folder; blank if it is missing).
+      const pic = a.status === "idle" ? image("my-icons/idle.gif").id(`idle-${idleSet}-${a.address}`).size(34).flex_none() : icon(a.program, 34, t.foreground);
       const more = detail.get(a.address);
       // An agent on another machine (`vps/t7`) says which.
       const machine = a.address.includes("/") ? a.address.split("/")[0] : null;

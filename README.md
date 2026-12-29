@@ -12,7 +12,7 @@ A look-and-feel pack for [herdr](https://herdr.dev) with a Claude Code agent pan
   - no status bar; each pane's header shows its folder and git branch
 - **Sidebar**: a restyled header with an animated logo, then the Agents list, most urgent first ("Needs you", Done, Working, Idle).
   - Spaces fold into one line at the bottom; click it to open.
-  - Claude agents show an animated icon. Idle agents show a still picture, so only agents that are doing something move.
+  - Claude agents show an animated icon. Idle agents show a dancing one, kept in step.
 - **Agent work panel** (`mods/agent-work`). **Ctrl+Alt+A** hides or shows it.
   - On top: the card of the agent whose terminal you're in, with its skills, sub-agents, messages, todos, files changed and context use, and **Handoff** and **Continue on…** buttons.
   - Below: every other agent on one line, with its status and context use.
@@ -60,7 +60,7 @@ Replace these files, then run `node install.mjs`:
 | --- | --- |
 | Sidebar logo | `mods/duck-chrome/icon.gif` (an original low-poly duck is in `mods/duck-chrome/duck.svg`) |
 | Claude agent icon | `assets/my-icons/claude-clear.gif` |
-| Idle agent icon | `assets/my-icons/idle-still.png` (the still picture shown; `idle.gif` is its animated source) |
+| Idle agent icon | `assets/my-icons/idle.gif` |
 
 A bot's picture is set in its editor: click **Use image…**, or drop a GIF on the pixel grid.
 
@@ -73,7 +73,7 @@ A bot's picture is set in its editor: click **Use image…**, or drop a GIF on t
 
 ## Credits and personal-use note
 
-The pictures (`mods/duck-chrome/icon.gif`, `assets/my-icons/claude-clear.gif`, `assets/my-icons/idle.gif`, `assets/my-icons/idle-still.png`) are fan images of characters from *Bocchi the Rock!*. They belong to their original creators and artists.
+The pictures (`mods/duck-chrome/icon.gif`, `assets/my-icons/claude-clear.gif`, `assets/my-icons/idle.gif`) are fan images of characters from *Bocchi the Rock!*. They belong to their original creators and artists.
 
 They are included **for personal use only**. Nothing else in this repo covers them, and they will be removed on request. If you share or reuse this skin, replace them with your own pictures (see above).
 
