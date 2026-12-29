@@ -1,0 +1,4 @@
+# herdr writes these type and editor files into every mod folder
+**/gpui-kit.d.ts
+**/jsconfig.json
+.superpowers/

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke-width=".6" stroke-linejoin="round">
+  <!-- Low-poly yellow rubber duck, light from the top left. -->
+  <!-- body -->
+  <polygon points="9,40 20,32 24,42" fill="#FFE14D" stroke="#FFE14D"/>
+  <polygon points="20,32 34,31 24,42" fill="#FFF07A" stroke="#FFF07A"/>
+  <polygon points="34,31 46,35 42,44" fill="#FFE14D" stroke="#FFE14D"/>
+  <polygon points="34,31 42,44 24,42" fill="#FFD21F" stroke="#FFD21F"/>
+  <polygon points="46,35 56,27 61,35" fill="#FFD21F" stroke="#FFD21F"/>
+  <polygon points="46,35 61,35 42,44" fill="#F5B800" stroke="#F5B800"/>
+  <polygon points="61,35 59,46 42,44" fill="#F5B800" stroke="#F5B800"/>
+  <polygon points="59,46 50,54 42,44" fill="#E0A100" stroke="#E0A100"/>
+  <polygon points="50,54 32,57 42,44" fill="#D99A00" stroke="#D99A00"/>
+  <polygon points="32,57 24,42 42,44" fill="#F5B800" stroke="#F5B800"/>
+  <polygon points="32,57 17,53 24,42" fill="#EBAE00" stroke="#EBAE00"/>
+  <polygon points="17,53 8,46 24,42" fill="#FFD21F" stroke="#FFD21F"/>
+  <polygon points="8,46 9,40 24,42" fill="#FFE14D" stroke="#FFE14D"/>
+  <!-- wing -->
+  <polygon points="30,40 46,38 40,49" fill="#F5B800" stroke="#F5B800"/>
+  <polygon points="46,38 52,44 40,49" fill="#E0A100" stroke="#E0A100"/>
+  <!-- head -->
+  <polygon points="18,9 27,7 23,18" fill="#FFF07A" stroke="#FFF07A"/>
+  <polygon points="27,7 35,12 23,18" fill="#FFE14D" stroke="#FFE14D"/>
+  <polygon points="35,12 37,21 23,18" fill="#FFD21F" stroke="#FFD21F"/>
+  <polygon points="37,21 33,30 23,18" fill="#F5B800" stroke="#F5B800"/>
+  <polygon points="33,30 23,32 23,18" fill="#FFD21F" stroke="#FFD21F"/>
+  <polygon points="23,32 14,27 23,18" fill="#FFE14D" stroke="#FFE14D"/>
+  <polygon points="14,27 13,17 23,18" fill="#FFE14D" stroke="#FFE14D"/>
+  <polygon points="13,17 18,9 23,18" fill="#FFF07A" stroke="#FFF07A"/>
+  <!-- beak -->
+  <polygon points="14,18 3,22 15,23" fill="#FF9A1F" stroke="#FF9A1F"/>
+  <polygon points="15,23 3,22 14,28" fill="#E8710A" stroke="#E8710A"/>
+  <!-- eye -->
+  <polygon points="19,14 23,13 24,17 20,18" fill="#1F1A17" stroke="#1F1A17"/>
+  <polygon points="20.5,14.2 22.3,13.8 21.2,15.8" fill="#FFFFFF" stroke="none"/>
+</svg>
