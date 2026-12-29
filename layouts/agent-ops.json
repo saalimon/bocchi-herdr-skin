@@ -43,17 +43,6 @@
           "type": "column",
           "children": [
             {
-              "id": "spaces",
-              "type": "block",
-              "size": {
-                "weight": 1
-              },
-              "min": 90,
-              "content": {
-                "mod": "polaris-spaces"
-              }
-            },
-            {
               "id": "agents",
               "type": "block",
               "size": {
@@ -62,6 +51,17 @@
               "min": 90,
               "content": {
                 "mod": "polaris-agents"
+              }
+            },
+            {
+              "id": "spaces",
+              "type": "block",
+              "size": {
+                "px": 31
+              },
+              "min": 31,
+              "content": {
+                "mod": "polaris-spaces"
               }
             }
           ]
@@ -117,7 +117,7 @@
                   "lone": true,
                   "header": {
                     "content": {
-                      "mod": "pane"
+                      "mod": "mac-pane"
                     },
                     "height": 30,
                     "position": "top",
@@ -165,7 +165,7 @@
               "id": "agent-work",
               "type": "block",
               "size": {
-                "px": 360
+                "px": 320
               },
               "min": 260,
               "max": 720,
@@ -183,7 +183,8 @@
           },
           "content": {
             "mod": "workspace-status"
-          }
+          },
+          "hidden": true
         }
       ],
       "background": "chrome"

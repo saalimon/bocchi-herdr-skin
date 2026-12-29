@@ -5,9 +5,21 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 const here = import.meta.dirname, herdr = join(homedir(), ".config", "herdr-app"), claude = join(homedir(), ".claude");
-for (const mod of ["agent-work", "code-editor", "polaris-spaces", "polaris-agents", "duck-chrome", "mac-tabs"]) cpSync(join(here, "mods", mod), join(herdr, "mods", mod), { recursive: true });
+for (const mod of ["agent-work", "code-editor", "polaris-spaces", "polaris-agents", "duck-chrome", "mac-tabs", "mac-pane"]) cpSync(join(here, "mods", mod), join(herdr, "mods", mod), { recursive: true });
 cpSync(join(here, "layouts", "agent-ops.json"), join(herdr, "layouts", "agent-ops.json"));
 cpSync(join(here, "themes"), join(herdr, "themes"), { recursive: true });
+// Ctrl+Alt+A shows or hides the Agent work panel. Only an existing keys.json is touched: herdr writes
+// its defaults there, and a file holding just this key would replace them.
+const keysFile = join(herdr, "keys.json");
+if (existsSync(keysFile)) {
+  const keys = JSON.parse(readFileSync(keysFile, "utf8"));
+  keys["layout:agent-ops"] ??= {};
+  if (!keys["layout:agent-ops"]["ctrl-alt-a"]) {
+    keys["layout:agent-ops"]["ctrl-alt-a"] = "layout.toggle:agent-work";
+    writeFileSync(keysFile, JSON.stringify(keys, null, 2) + "\n");
+    console.log("keys.json: ctrl-alt-a shows or hides the Agent work panel");
+  }
+}
 // Icons used by the layout's mods and programs.json (outside mods/: saving there hot-reloads mods).
 cpSync(join(here, "assets", "my-icons"), join(herdr, "my-icons"), { recursive: true });
 mkdirSync(join(claude, "hooks"), { recursive: true });

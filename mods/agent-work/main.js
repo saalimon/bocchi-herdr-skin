@@ -39,6 +39,7 @@ export default class AgentWork extends View {
     this.moves = {}; // old terminal → { session, to, since, failed? } while Continue on… waits
     this.showInstalled = new Set();
     this.showFiles = new Set();
+    this.openSections = new Set(); // "bots", "accounts": folded until opened
     // Key-bindable (keys.json "alt-1": "agent-work.run-1"): new-bot, save-bot (the open card's agent), run-<n>.
     cx.spawn(async () => {
       for (;;) {
@@ -94,11 +95,12 @@ export default class AgentWork extends View {
   accountList(t) {
     return box(t)
       .child(h_flex().gap(4).items_center()
-        .child(heading("Accounts"))
-        .child(button(t, "acc-refresh", "Refresh", (cx) => this.loadAccounts(cx), "Check every login again", "plain"))
-        .child(button(t, "acc-add", "Add account", () => run("tab.new", { name: "Add Claude account", argv: ["node", ACCOUNTS(), "add"] }),
-          "Log in with another Claude account in a new tab", "plain")))
-      .child(v_flex().children(this.accounts.map((acc, i) => this.accountRow(t, acc, i))))
+        .child(div().flex_1().min_w(0).child(this.disclosure(t, "fold-accounts", "Accounts", this.accounts.length, this.openSections, "accounts")))
+        .when(this.openSections.has("accounts"), (el) => el
+          .child(button(t, "acc-refresh", "Refresh", (cx) => this.loadAccounts(cx), "Check every login again", "plain"))
+          .child(button(t, "acc-add", "Add account", () => run("tab.new", { name: "Add Claude account", argv: ["node", ACCOUNTS(), "add"] }),
+            "Log in with another Claude account in a new tab", "plain"))))
+      .when(this.openSections.has("accounts"), (el) => el.child(v_flex().children(this.accounts.map((acc, i) => this.accountRow(t, acc, i)))))
       .when(Boolean(this.accountsError), (el) => el.child(banner(t, t.blocked, this.accountsError)));
   }
 
@@ -244,12 +246,33 @@ export default class AgentWork extends View {
     });
   }
 
+  // An agent's picture: its bot's, a still frame when idle, else its program's icon.
+  pic(t, a, size) {
+    const bot = bots().find((b) => b.name === a.tab_name);
+    if (bot) return face(bot, Math.min(size, 24));
+    return a.status === "idle" ? image("my-icons/idle-still.png").size(size).flex_none() : icon(a.program, size, t.foreground);
+  }
+
+  // Every agent but the focused one, one line each: status and context; a click focuses it.
+  others(t, list) {
+    return box(t).gap(2).child(div().pb(4).text_size(13).font_semibold().text_color(t.muted).child("Others"))
+      .children(list.map((a) => {
+        const pct = this.status[a.address]?.pct, named = !/^\d+$/.test(a.tab_name ?? "");
+        return h_flex().id(`other-${a.address}`).gap(8).px(6).py(4).items_center().rounded(8).cursor_pointer()
+          .hover((s) => s.bg(t.hover)).on_click(() => run("pane.focus", { pane: a.pane }))
+          .child(this.pic(t, a, 22))
+          .child(div().flex_1().min_w(0).truncate().child(named ? a.tab_name : a.space_name))
+          .when(pct != null, (el) => el.child(div().text_size(12).text_color(level(t, pct, 80) ?? t.dim).child(`${pct}%`)))
+          .child(div().size(7).flex_none().rounded_full().bg(t[a.status] ?? t.dim));
+      }));
+  }
+
   card(t, a) {
     const w = this.work[a.address];
     const open = a.address === this.openAddr;
     const tasks = (w?.tasks ?? []).filter((k) => open || k.status === "running");
     const bot = bots().find((b) => b.name === a.tab_name);
-    const pic = bot ? face(bot, 24) : a.status === "idle" ? image("my-icons/idle.gif").id(`idle-${agents().filter((x) => x.status === "idle").map((x) => x.address).sort().join(",")}-${a.address}`).size(40).flex_none() : icon(a.program, 40, t.foreground);
+    const pic = this.pic(t, a, 40);
     const acc = this.accountOf(w), st = this.status[a.address], named = !/^\d+$/.test(a.tab_name ?? "");
     // The open card shows context as a bar; closed ones as a badge.
     const ctx = st?.pct != null && !open;
@@ -317,9 +340,9 @@ export default class AgentWork extends View {
     const list = bots();
     return box(t)
       .child(h_flex().gap(4).items_center()
-        .child(heading("Bots"))
-        .child(button(t, "bot-new", "New bot", () => editBot(null), "A saved task you can rerun", "plain")))
-      .children(list.map((b) => h_flex().id(`bot-${b.id}`).gap(12).px(8).py(6).items_center().rounded(8).cursor_pointer()
+        .child(div().flex_1().min_w(0).child(this.disclosure(t, "fold-bots", "Bots", list.length, this.openSections, "bots")))
+        .when(this.openSections.has("bots"), (el) => el.child(button(t, "bot-new", "New bot", () => editBot(null), "A saved task you can rerun", "plain"))))
+      .children((this.openSections.has("bots") ? list : []).map((b) => h_flex().id(`bot-${b.id}`).gap(12).px(8).py(6).items_center().rounded(8).cursor_pointer()
         .hover((s) => s.bg(t.hover)).tooltip(b.prompt || "No task yet").on_click(() => editBot(b))
         // A picture shows wide (~3:2, gpui-kit has no object-fit, so others stretch); pixel logos stay 28.
         .child(b.image ? image(b.image).w(96).h(66).rounded(8).flex_none() : face(b, 28))
@@ -329,7 +352,7 @@ export default class AgentWork extends View {
           // Beside a wide picture, Run goes under the name so the name keeps its room.
           .when(Boolean(b.image), (el) => el.child(h_flex().pt(4).child(this.runButton(t, b)))))
         .when(!b.image, (el) => el.child(this.runButton(t, b)))))
-      .when(!list.length, (el) => el.child(div().text_size(12).text_color(t.dim).child("No bots yet. Use “Save as bot” on an agent's card, or New bot.")));
+      .when(!list.length && this.openSections.has("bots"), (el) => el.child(div().text_size(12).text_color(t.dim).child("No bots yet. Use “Save as bot” on an agent's card, or New bot.")));
   }
 
   runButton(t, b) { return button(t, `run-${b.id}`, "Run", () => askRun(b), "Fill in its parameters, review, then run"); }
@@ -352,9 +375,10 @@ export default class AgentWork extends View {
         .when(fiveHour !== "—", (el) => el.child(div().id("aw-5h").tooltip(`Current account's 5-hour usage · ${fiveHour}`)
           .child(badge(t, `5h ${Math.round(pct)}%`, level(t, pct))))))
       .child(v_flex().id("aw-list").flex_1().min_h(0).p(12).gap(12).overflow_y_scrollbar()
-        .child(this.accountList(t))
+        .when(list.length > 0, (el) => el.child(this.card(t, list[0])))
+        .when(list.length > 1, (el) => el.child(this.others(t, list.slice(1))))
         .child(this.botList(t))
-        .children(list.map((a) => this.card(t, a)))
+        .child(this.accountList(t))
         .when(!list.length, (el) => el.child(h_flex().justify_center().py(24).text_color(t.dim).child("No agents running."))));
   }
 }
